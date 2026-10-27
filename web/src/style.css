@@ -4,7 +4,6 @@
  *   Widescreen has globally-centered posts
  * 800 for landscape tablets
  *   Landscape tablet has sideway centered posts
- *   A in-between breakpoint = 950px is used to tune down post width 600px -> 450px
  * 500 for small phones
  *   reduced padding, vertical metadata
  */
@@ -605,7 +604,7 @@ nav {
   transform: translateX(-50%) translateY(-100%);
   pointer-events: all;
 
-  @media (max-width: 1150px) {
+  @media (max-width: 1500px) {
     transform: translateX(90px) translateX(-50%) translateY(-100%);
   }
 
@@ -617,7 +616,7 @@ nav {
     transform:
       translate(
         calc((var(--var-offset-x, 0px) + 1px * var(--grp-line-xdiff, var(--grp-xdiff))) * var(--size)),
-        calc(var(--var-offset-y, 0px) * var(--size) + 
+        calc(var(--var-offset-y, 0px) * var(--size) +
           (0px - 1px * var(--scroll, 0) * (var(--var-scale) - 0.5) / 2)
         )
       );
@@ -637,7 +636,7 @@ nav {
 
   transform: translateX(-50%) translateY(-100%);
 
-  @media (max-width: 1150px) {
+  @media (max-width: 1500px) {
     transform: translateX(90px) translateX(-50%) translateY(-100%);
   }
 
@@ -648,11 +647,15 @@ nav {
 
 .post-content-wrapper {
   margin-top: calc(var(--post-top-gutter) + 100px);
-  padding: 0px 240px 60px 240px;
+  padding: 0px 280px 60px 280px;
   position: relative;
 
-  @media (max-width: 1150px) {
-    padding: 0px 60px 60px 240px;
+  @media (max-width: 1500px) {
+    padding: 0px 100px 60px 280px;
+  }
+
+  @media (max-width: 950px) {
+    padding: 0px 80px 60px 260px;
   }
 
   @media (max-width: 800px) {
@@ -665,10 +668,7 @@ nav {
 }
 
 .post-content, .post-banner {
-  max-width: 600px;
-  @media (max-width: 950px) {
-    max-width: 450px;
-  }
+  max-width: 800px;
   margin: 0 auto;
 }
 
@@ -748,7 +748,7 @@ nav {
   right: 0;
   top: -80px; /* .post-content-wrapper was 50vh + 100px */
 
-  @media (max-width: 1150px) {
+  @media (max-width: 1500px) {
     left: 180px;
   }
 
@@ -859,10 +859,6 @@ nav {
 .post-comments {
   max-width: 600px;
   margin: 60px auto 0 auto;
-
-  @media (max-width: 950px) {
-    max-width: 450px;
-  }
 }
 
 /* Content */
@@ -1350,7 +1346,7 @@ root.banner {
     --gap: 0px;
     --distance: 20px;
     --shadow: 2px;
-    
+
     opacity: 1;
   }
 
@@ -1423,7 +1419,7 @@ root.header {
     --gap: 10px;
     --distance: 30px;
     --shadow: 0;
-    
+
     --shard-lightness-1: var(--shard-lightness-docked);
     --shard-lightness-2: var(--shard-lightness-docked);
     --shard-lightness-3: var(--shard-lightness-docked);
