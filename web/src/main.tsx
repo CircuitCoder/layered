@@ -166,12 +166,17 @@ export async function bootstrap(
       else return;
     }
     const pathEnd = link.indexOf("#");
-    if (pathEnd !== -1) link = link.slice(0, pathEnd);
+    if (pathEnd !== -1) {
+      // TODO: Hash navigation do not work cross-page
+      const hash = link.slice(pathEnd + 1);
+      document.getElementById(hash)?.scrollIntoView();
 
-    // TODO: detect unchanged
-    // TODO: potentially navigate to hash
+      link = link.slice(0, pathEnd);
+    }
 
     e.preventDefault();
+
+    if (window.location.pathname === link) return;
     history.pushState(null, "", link);
     reflection(link, e.target);
   });
